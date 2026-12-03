@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Toy Shop Manager 玩具店经理</title>
+<meta name="description" content="An ESL toy shop game for Year 3/4: read what customers want and sell them the right toy.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧸</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  .bulb{animation:twinkle 1.5s ease-in-out infinite}
+  @keyframes twinkle{50%{opacity:.35}}
+  .fish{animation:swim 4s ease-in-out infinite}
+  .fish.f2{animation-duration:5s;animation-direction:reverse}
+  @keyframes swim{50%{transform:translateX(14px)}}
+  .dec-cat .tail{animation:wag 1.4s ease-in-out infinite;transform-origin:66px 76px}
+  @keyframes wag{50%{transform:rotate(-14deg)}}
+  .dec-cat .blink{animation:blink 4s infinite;transform-origin:46px 38px}
+  @keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <div class="logo"><span class="logo-ico">🧸</span><div>Toy Shop Manager<small class="zh">玩具店经理</small></div></div>
+    <div class="chip" id="coinChip" title="Coins 金币"><span>🪙</span><b id="coins">0</b></div>
+    <div class="chip" title="Day 天数"><span>📅</span><span id="dayLbl">Day 1</span><span class="zh" id="dayZh">第1天</span></div>
+    <div class="chip" title="Happy customers 开心的顾客"><span>😊</span><b id="happyLbl">0</b><span class="muted">· 🧍<span id="custLbl">1/6</span></span></div>
+    <div class="chip hidden" id="dblChip">✨ x2</div>
+    <div class="spacer"></div>
+    <button class="btn" id="shopBtn">🛒 Shop <span class="zh">商店</span></button>
+    <button class="btn gold pulse" id="coinsBtn">💰 GET MORE COINS <span class="zh">赚金币</span></button>
+    <button class="btn icon" id="setBtn" title="Settings 设置">⚙️</button>
+  </header>
+
+  <section id="scene">
+    <div id="bg"></div>
+    <div id="decor"></div>
+    <div id="custWrap">
+      <div id="custTop"><div id="nameTag">…</div><div id="patience"><div id="patFill"></div></div></div>
+      <div id="custBody"></div>
+    </div>
+    <div id="bubble" class="hidden"></div>
+    <div id="counter"></div>
+    <div id="giveBox"></div>
+  </section>
+
+  <section id="powerbar"></section>
+
+  <section id="shelfWrap">
+    <div id="shelfTitle">🧸 Toy shelf <span class="zh">玩具架</span> <span class="chip" style="font-size:13px;padding:2px 10px" id="shelfCount">4/20</span></div>
+    <div id="shelf"></div>
+  </section>
+</div>
+
+<div id="modal" class="hidden"><div id="modalBox"></div></div>
+<div id="start"></div>
+<div id="toasts"></div>
+
+<script src="js/art.js"></script>
+<script src="js/data.js"></script>
+<script src="js/game.js"></script>
+<script src="js/minigames.js"></script>
+</body>
+</html>
